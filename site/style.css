@@ -1,4 +1,4 @@
-/* CDPlayer's site, drawn like the player: the same theme colours ("r, g, b" triplets), pills, the deck's display. */
+/* CDPlayer site. Flat, quiet, the screenshots and the disc do the talking. Theme colours are the player's own. */
 :root {
   --bg: 17, 17, 19;
   --card: 31, 31, 34;
@@ -52,88 +52,50 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
-  margin: 0;
-  font: 15px/1.6 var(--font);
-  color: rgb(var(--text));
-  background:
-    radial-gradient(1100px 620px at 22% 8%, rgba(var(--accent), .16), transparent 70%),
-    radial-gradient(900px 600px at 90% 40%, rgba(var(--accent2), .06), transparent 70%),
-    linear-gradient(rgb(var(--bg)), color-mix(in srgb, rgb(var(--bg)) 70%, black));
-  background-color: rgb(var(--bg));
-  background-attachment: fixed;
-  transition: color .4s, background-color .4s;
-  -webkit-font-smoothing: antialiased;
+  margin: 0; font: 17px/1.65 var(--font);
+  color: rgb(var(--text)); background: rgb(var(--bg));
+  transition: color .3s, background-color .3s; -webkit-font-smoothing: antialiased;
 }
-[data-theme="WHITE"] body {
-  background:
-    radial-gradient(1100px 620px at 22% 8%, rgba(var(--accent), .08), transparent 70%),
-    linear-gradient(rgb(251, 251, 252), rgb(238, 239, 242));
-  background-attachment: fixed;
-}
-a { color: rgb(var(--accent)); text-decoration: none; }
-a:hover { text-decoration: underline; }
-b { font-weight: 700; }
+a { color: inherit; text-decoration: underline; text-decoration-color: rgba(var(--muted), .6); text-underline-offset: 3px; }
+a:hover { text-decoration-color: rgb(var(--accent)); color: rgb(var(--accent)); }
+b { font-weight: 650; }
 img { max-width: 100%; height: auto; display: block; }
-main, .bar, footer { max-width: 1180px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-section { padding: 56px 0; }
-:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+main, .bar, footer { max-width: 1120px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+section { padding: 72px 0; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
 
-/* The top: the brand, the pills, the row of ticks under them as over the player. */
-.bar {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; gap: 16px;
-  padding-top: 14px; padding-bottom: 12px;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  background: color-mix(in srgb, rgb(var(--bg)) 72%, transparent);
-  max-width: none;
-}
+/* Top bar: a name and some links. */
+.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; padding-top: 18px; padding-bottom: 18px; background: rgb(var(--bg)); max-width: none; border-bottom: 1px solid var(--line); }
 .bar > * { flex: none; }
-.brand { display: flex; align-items: center; gap: 10px; color: rgb(var(--text)); font-weight: 700; letter-spacing: .14em; font-size: 13px; }
-.brand:hover { text-decoration: none; }
-.brand img { border-radius: 7px; }
-.pills { display: flex; gap: 8px; margin-left: auto; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; text-decoration: none; }
+.brand img { border-radius: 6px; }
+.pills { display: flex; gap: 26px; margin-left: auto; overflow-x: auto; scrollbar-width: none; font-size: 15px; }
 .pills::-webkit-scrollbar { display: none; }
-.pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 8px 16px; border: 0; border-radius: 999px;
-  background: var(--surface); box-shadow: var(--surface-edge);
-  color: rgb(var(--text)); font: 700 12px/1 var(--font); letter-spacing: .04em;
-  cursor: pointer; white-space: nowrap; text-decoration: none;
-  transition: background .14s, color .14s, transform .14s;
-}
-.pill:hover { background: var(--surface-hover); text-decoration: none; }
-.pill:active { transform: translateY(1px); }
-.pill.on, .pill[aria-selected="true"] { background: var(--surface-on); color: rgb(var(--accent)); }
-.pill.big { padding: 13px 22px; font-size: 13px; }
-.pill.accent { background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: 0 6px 18px rgba(var(--accent), .35); }
-.pill.accent:hover { filter: brightness(1.08); }
-.theme-pill .swatch { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent2))); }
-.ticks { /* the row of small triangles over the player */
-  max-width: 1132px; margin: 0 auto; height: 8px;
-  border-bottom: 1px solid rgba(var(--muted), .35);
-  background: rgb(var(--accent));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='8'%3E%3Cpath d='M0 8 4 3 8 8z'/%3E%3C/svg%3E") 0 0 / 31px 8px repeat-x;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='8'%3E%3Cpath d='M0 8 4 3 8 8z'/%3E%3C/svg%3E") 0 0 / 31px 8px repeat-x;
-}
+.pills .pill { text-decoration: none; color: rgb(var(--muted)); }
+.pills .pill:hover { color: rgb(var(--text)); }
 
-/* The hero: the disc in its case, the words and the download beside it. */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; padding-top: 64px; }
-.case {
-  position: relative; aspect-ratio: 1; padding: 7%;
-  border-radius: 6px; background: var(--case);
-  box-shadow: var(--shadow), inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, .08);
-  perspective: 900px;
-  overflow: clip; /* (the turning disc's corners would widen a phone's page) */
+/* One kind of small control: text with an outline. */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; box-shadow: none;
+  color: inherit; font: 15px/1.3 var(--font); cursor: pointer; white-space: nowrap; text-decoration: none;
 }
-.case::before { /* the tray's hinge edge */
-  content: ""; position: absolute; left: 3%; top: 3%; bottom: 3%; width: 2px; border-radius: 2px; background: var(--line);
+.theme-pill, .lang-pill, .copy, .more, .others .pill, .notes .rel-files .pill, .tabs .pill {
+  padding: 6px 12px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(var(--muted), .45); font-size: 14px;
 }
-.disc { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; transition: transform .6s var(--ease-out); }
+.theme-pill:hover, .lang-pill:hover, .copy:hover, .more:hover, .others .pill:hover, .tabs .pill:hover { box-shadow: inset 0 0 0 1px rgb(var(--text)); }
+.tabs .pill[aria-selected="true"] { background: rgb(var(--text)); color: rgb(var(--bg)); box-shadow: none; }
+.theme-pill .swatch { width: 11px; height: 11px; border-radius: 50%; background: rgb(var(--accent)); }
+.pill.big { padding: 12px 20px; font-size: 16px; }
+.pill.accent { background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: none; }
+.pill.accent:hover { filter: brightness(1.1); }
+
+/* Hero: the disc, and what to do about it. */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 80px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
+.case { position: relative; aspect-ratio: 1; perspective: 900px; overflow: clip; }
+.disc { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; }
 .disc-face, .disc-shine, .disc-hub { position: absolute; inset: 0; border-radius: 50%; }
-/* A CD, as the player draws one: silver, the theme's colour only a tint on it, and its middle clear plastic. In parts
-   of its radius (closest-side): the hole to 12.5%, the clear hub to 28%, the mirror band to 38%, the music to the rim. */
 .disc-face {
   background:
     radial-gradient(circle closest-side, transparent 0 37.6%, rgba(0, 0, 0, .16) 37.8% 38.3%, rgba(255, 255, 255, .3) 38.5% 39%, transparent 39.4% 97.2%, rgba(255, 255, 255, .55) 98%, rgba(0, 0, 0, .3) 99.4%),
@@ -141,225 +103,160 @@ section { padding: 56px 0; }
     conic-gradient(from 30deg, #b4b8bf, #e6e8ec, #a9aeb6, #d6dae0, #b1b6be, #eceef1, #b4b8bf);
   -webkit-mask: radial-gradient(circle closest-side, transparent 0 27.8%, #000 28.1%);
           mask: radial-gradient(circle closest-side, transparent 0 27.8%, #000 28.1%);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
   animation: spin 3.2s linear infinite;
 }
 .disc-print { position: absolute; inset: 0; width: 100%; height: 100%; }
-.disc-print text { fill: rgba(38, 42, 50, .5); font: 700 2.1px var(--font); } /* (pressed into the mirror band) */
-.disc-shine { /* a CD's rainbow where the light falls, following the mouse */
+.disc-print text { fill: rgba(38, 42, 50, .5); font: 700 2.1px var(--font); }
+.disc-shine {
   pointer-events: none;
   background:
-    conic-gradient(from var(--shine, 200deg), transparent, rgba(255, 130, 200, .26) 18deg, rgba(120, 200, 255, .32) 36deg, rgba(160, 255, 170, .24) 54deg, transparent 80deg 180deg,
-      rgba(255, 220, 120, .22) 204deg, rgba(140, 180, 255, .28) 224deg, transparent 252deg),
+    conic-gradient(from var(--shine, 200deg), transparent, rgba(255, 130, 200, .26) 18deg, rgba(120, 200, 255, .32) 36deg, rgba(160, 255, 170, .24) 54deg, transparent 80deg 180deg, rgba(255, 220, 120, .22) 204deg, rgba(140, 180, 255, .28) 224deg, transparent 252deg),
     conic-gradient(from var(--shine, 200deg), transparent 0 6%, rgba(255, 255, 255, .35) 9%, transparent 13% 55%, rgba(255, 255, 255, .25) 60%, transparent 64%);
   -webkit-mask: radial-gradient(circle closest-side, transparent 0 38.5%, #000 39.5%);
           mask: radial-gradient(circle closest-side, transparent 0 38.5%, #000 39.5%);
 }
-.disc-hub { /* the clear plastic round the hole: its edges, the stacking ring, the case seen through it */
+.disc-hub {
   pointer-events: none;
-  background: radial-gradient(circle closest-side, transparent 0 12.3%, rgba(255, 255, 255, .6) 12.5% 13.1%, rgba(0, 0, 0, .14) 13.3% 13.8%,
-    rgba(200, 210, 222, .1) 14% 20.6%, rgba(255, 255, 255, .3) 21% 22.4%, rgba(0, 0, 0, .1) 22.6% 23%, rgba(200, 210, 222, .1) 23.2% 27.2%,
-    rgba(255, 255, 255, .55) 27.5% 28.2%, rgba(0, 0, 0, .18) 28.2% 28.6%, transparent 28.8%);
+  background: radial-gradient(circle closest-side, transparent 0 12.3%, rgba(255, 255, 255, .6) 12.5% 13.1%, rgba(0, 0, 0, .14) 13.3% 13.8%, rgba(200, 210, 222, .1) 14% 20.6%, rgba(255, 255, 255, .3) 21% 22.4%, rgba(0, 0, 0, .1) 22.6% 23%, rgba(200, 210, 222, .1) 23.2% 27.2%, rgba(255, 255, 255, .55) 27.5% 28.2%, rgba(0, 0, 0, .18) 28.2% 28.6%, transparent 28.8%);
 }
 .case:hover .disc-face { animation-duration: 1.6s; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .disc-face { animation: none; } html { scroll-behavior: auto; } }
 
-.spinning {
-  display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px;
-  background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
-  color: rgb(var(--accent)); font: 700 12px var(--font); letter-spacing: .06em;
-}
-[data-theme="WHITE"] .spinning { background: var(--surface); box-shadow: var(--surface-edge); }
-.spinning .dot { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent)); animation: blink 1.6s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: .35; } }
-h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 22px 0 16px; letter-spacing: -.01em; }
-.lede { color: rgb(var(--muted)); font-size: 17px; margin: 0 0 28px; max-width: 34em; }
+h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; margin: 0 0 24px; letter-spacing: -.025em; font-weight: 650; text-wrap: balance; }
+.lede { color: rgb(var(--muted)); margin: 0 0 32px; max-width: 30em; }
 
-/* The deck's display: the version and size in seven-segment digits, the systems lit like PLAY / PAUSE. */
-.deck {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 16px;
-  padding: 14px 20px 16px; border-radius: 6px; background: var(--lcd); box-shadow: var(--lcd-edge);
-}
-.deck-label { color: rgba(var(--lcd-ink), .8); font: 700 11px var(--font); letter-spacing: .08em; margin-bottom: 4px; }
+/* The deck's display stays: it's the player's own. */
+.deck { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 16px; padding: 14px 20px 16px; border-radius: 4px; background: var(--lcd); box-shadow: var(--lcd-edge); }
+.deck-label { color: rgba(var(--lcd-ink), .8); font: 700 11px var(--font); letter-spacing: .06em; margin-bottom: 4px; }
 .deck-col.right { text-align: right; }
 .deck-col.right .seg { justify-content: flex-end; }
 .seg { display: flex; height: 38px; filter: var(--lcd-glow); }
-.seg svg { height: 100%; width: auto; overflow: visible; }
-.seg svg { max-width: 100%; }
+.seg svg { height: 100%; width: auto; max-width: 100%; overflow: visible; }
 .seg .off { fill: rgba(var(--lcd-ink), .09); }
 .seg .on { fill: rgb(var(--lcd-ink)); }
-.deck-status { display: flex; justify-content: center; gap: 14px; padding-bottom: 6px; font: 700 11px var(--font); letter-spacing: .08em; color: rgba(var(--lcd-ink), .16); }
+.deck-status { display: flex; justify-content: center; gap: 14px; padding-bottom: 6px; font: 700 11px var(--font); letter-spacing: .06em; color: rgba(var(--lcd-ink), .16); }
 .deck-status .lit { color: rgb(var(--lcd-ink)); text-shadow: 0 0 6px rgba(var(--lcd-ink), .7); }
 [data-theme="WHITE"] .deck-status .lit { text-shadow: none; }
 
-.get { display: flex; align-items: center; gap: 20px; margin-top: 26px; }
-.play-key {
-  flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, rgb(var(--accent)) 85%, white), rgb(var(--accent)) 60%);
-  color: rgb(var(--on-accent)); box-shadow: 0 10px 26px rgba(var(--accent), .45), inset 0 -3px 6px rgba(0, 0, 0, .2);
-  transition: transform .14s;
-}
-.play-key:hover { transform: scale(1.04); }
-.dl-button { display: block; color: rgb(var(--text)); font: 700 22px/1.2 var(--font); letter-spacing: .02em; }
-.dl-button:hover { color: rgb(var(--accent)); text-decoration: none; }
-.dl-meta { color: rgb(var(--muted)); font-size: 13px; margin-top: 4px; }
-.dl-meta code { font: 12px var(--mono); }
-.others { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: rgb(var(--muted)); font-size: 13px; }
-.others .pill { font-size: 11px; padding: 7px 13px; }
+.get { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+.play-key { display: none; }
+.dl-button { display: inline-block; padding: 14px 28px; border-radius: 6px; background: rgb(var(--accent)); color: rgb(var(--on-accent)); font: 650 18px/1.2 var(--font); text-decoration: none; }
+.dl-button:hover { color: rgb(var(--on-accent)); filter: brightness(1.1); }
+.dl-meta { color: rgb(var(--muted)); font-size: 14px; line-height: 1.5; }
+.dl-meta code { font: 13px var(--mono); }
+.others { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: rgb(var(--muted)); font-size: 14px; }
+.others .pill { font-size: 13px; padding: 5px 10px; }
 .others .pill small { color: rgb(var(--muted)); font-weight: 400; }
+.trust { margin: 20px 0 0; font-size: 14px; color: rgb(var(--muted)); }
 
-/* Section heads in the player's capitals, with the pills at the right. */
-.section-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-h2 { font-size: 13px; letter-spacing: .14em; margin: 0; color: rgb(var(--accent)); }
-.section-head .tabs { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-.head-note { margin-left: auto; color: rgb(var(--muted)); font-size: 12px; letter-spacing: .06em; font-weight: 700; }
+/* Sections: a plain heading, left. */
+.section-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; letter-spacing: -.02em; font-weight: 650; margin: 0; }
+.section-head .tabs { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.head-note { margin-left: auto; color: rgb(var(--muted)); font-size: 14px; }
 
-.install { border-top: 1px solid var(--line); }
-.steps ol { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.steps li {
-  counter-increment: step; position: relative; padding: 52px 20px 22px; border-radius: 8px;
-  background: rgba(var(--card), .55); box-shadow: inset 0 0 0 1px var(--line); color: rgb(var(--muted));
-}
-.steps li b { color: rgb(var(--text)); }
-.steps li::before {
-  content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 14px;
-  font: 700 22px var(--mono); color: rgb(var(--accent));
-}
-.aside, .updates { color: rgb(var(--muted)); font-size: 14px; }
-.updates { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-.updates b { color: rgb(var(--text)); }
-.kbd { font: 700 11px var(--font); letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; background: var(--surface); box-shadow: var(--surface-edge); color: rgb(var(--text)); white-space: nowrap; }
-.cmd { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 6px 6px 12px; border-radius: 6px; background: var(--lcd); box-shadow: var(--lcd-edge); }
-.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 12px var(--mono); color: rgb(var(--lcd-ink)); }
-.copy { font-size: 10px; padding: 6px 10px; }
-
-/* The looks: one screenshot at a time, picked with the pills. */
+.watch, .looks, .install, .features, .releases { border-top: 1px solid var(--line); }
 .screen { margin: 0; }
-.screen img {
-  width: 100%; border-radius: 8px; box-shadow: var(--shadow), 0 0 0 1px var(--line);
-  background: rgb(var(--card)); transition: opacity .2s;
-}
+.screen img, .screen video, .feature img { width: 100%; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); background: rgb(var(--card)); }
+.screen img { transition: opacity .2s; }
 .screen img.fading { opacity: .25; }
-.screen video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 768; border-radius: 8px; box-shadow: var(--shadow), 0 0 0 1px var(--line); background: rgb(var(--card)); cursor: pointer; }
-.watch { padding-bottom: 0; }
-.screen figcaption { color: rgb(var(--muted)); font-size: 14px; margin-top: 14px; text-align: center; min-height: 1.6em; }
+.screen video { display: block; height: auto; aspect-ratio: 1280 / 768; cursor: pointer; }
+.screen figcaption { color: rgb(var(--muted)); font-size: 15px; margin-top: 14px; max-width: 46em; min-height: 1.6em; }
 .screen figcaption b { color: rgb(var(--text)); }
 
-/* Features: four with pictures, the rest as cards. */
-.features { border-top: 1px solid var(--line); }
-.feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; margin-bottom: 36px; }
-.feature.flip > img { order: 2; }
-.feature img { border-radius: 8px; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
-.feature h3, .card h3 { font-size: 13px; letter-spacing: .1em; margin: 0 0 10px; }
-.feature img.phone { max-height: 420px; width: auto; justify-self: center; border-radius: 22px; }
-.feature p { color: rgb(var(--muted)); margin: 0; font-size: 16px; }
-.feature p b, .card p b { color: rgb(var(--text)); }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.card { padding: 20px; border-radius: 8px; background: rgba(var(--card), .55); box-shadow: inset 0 0 0 1px var(--line); }
-.card.wide { grid-column: 1 / -1; }
-.card.wide p { max-width: 80ch; } /* (a ninth card: across its own row, so the four columns stay even) */
-.card h3 { color: rgb(var(--accent)); font-size: 12px; }
-.card p { margin: 0; color: rgb(var(--muted)); font-size: 14px; }
+/* Install: plain numbered steps, three columns. */
+.steps ol { padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; list-style: decimal; list-style-position: outside; padding-left: 1.4em; }
+.steps li { color: rgb(var(--muted)); padding-left: 6px; }
+.steps li::marker { color: rgb(var(--text)); font-weight: 650; }
+.steps li b { color: rgb(var(--text)); }
+.aside, .updates { color: rgb(var(--muted)); font-size: 15px; max-width: 46em; }
+.updates { margin-top: 32px; }
+.updates b { color: rgb(var(--text)); }
+.kbd { font: 650 12px var(--font); padding: 2px 7px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(var(--muted), .5); white-space: nowrap; }
+.cmd { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 6px 6px 12px; border-radius: 4px; background: var(--lcd); box-shadow: var(--lcd-edge); }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 12px var(--mono); color: rgb(var(--lcd-ink)); }
+.copy { font-size: 12px; padding: 4px 9px; color: rgb(var(--text)); }
 
-/* Releases: a tracklist, each version a track, its notes opening under it like the booklet. */
-.releases { border-top: 1px solid var(--line); }
-.rel-lede { color: rgb(var(--muted)); margin: -10px 0 18px; font-size: 14px; }
-.tracklist { list-style: none; margin: 0; padding: 0; }
-.tracklist .loading { color: rgb(var(--muted)); padding: 12px; }
-.track > button {
-  width: 100%; display: grid; grid-template-columns: 3em 6.5em 1fr auto; gap: 14px; align-items: baseline;
-  padding: 11px 14px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; text-align: left;
-  color: rgb(var(--text)); font: 15px/1.4 var(--font);
-}
-.track > button:hover { background: var(--surface); }
+/* Features: the pictured four alternate; the rest is a list read down two columns. */
+.feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; margin-bottom: 72px; }
+.feature.flip > img { order: 2; }
+.feature img.phone { max-height: 440px; width: auto; justify-self: center; border-radius: 20px; }
+h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; font-weight: 650; margin: 0 0 10px; }
+.feature p { color: rgb(var(--muted)); margin: 0; }
+.feature p b, .card p b { color: rgb(var(--text)); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+.card { padding: 22px 0 26px; border-top: 1px solid var(--line); }
+.card.wide { grid-column: 1 / -1; }
+.card.wide p { max-width: 46em; }
+.card h3 { font-size: 18px; margin-bottom: 6px; }
+.card p { margin: 0; color: rgb(var(--muted)); font-size: 16px; max-width: 34em; }
+
+/* Releases: a table of versions; notes open beneath. */
+.rel-lede { color: rgb(var(--muted)); margin: -12px 0 24px; font-size: 15px; }
+.tracklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tracklist .loading { color: rgb(var(--muted)); padding: 14px 0; }
+.track { border-bottom: 1px solid var(--line); }
+.track > button { width: 100%; display: grid; grid-template-columns: 3em 6.5em 1fr auto; gap: 14px; align-items: baseline; padding: 13px 4px; border: 0; background: transparent; cursor: pointer; text-align: left; color: rgb(var(--text)); font: 16px/1.4 var(--font); }
+.track > button:hover .title { text-decoration: underline; text-underline-offset: 3px; }
 .track .no { color: rgb(var(--muted)); text-align: right; font-variant-numeric: tabular-nums; }
-.track .ver { font-weight: 700; font-variant-numeric: tabular-nums; }
+.track .ver { font-weight: 650; font-variant-numeric: tabular-nums; }
 .track .title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.track .date { color: rgb(var(--muted)); font-size: 13px; font-variant-numeric: tabular-nums; }
-.track.open > button, .track.latest > button { color: rgb(var(--accent)); }
-.track.open > button { background: rgba(var(--accent), .09); }
-.track.open .no, .track.open .date { color: rgb(var(--accent)); }
-.badge { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 999px; font: 700 10px var(--font); letter-spacing: .06em; background: rgb(var(--accent)); color: rgb(var(--on-accent)); vertical-align: 2px; }
-.notes {
-  margin: 6px 0 18px calc(3em + 28px); padding: 22px 28px; border-radius: 6px;
-  background: rgba(var(--card), .7); box-shadow: inset 0 0 0 1px var(--line);
-  color: rgb(var(--muted)); font-size: 14px;
-}
-.notes h3 { color: rgb(var(--text)); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 8px; }
+.track .date { color: rgb(var(--muted)); font-size: 14px; font-variant-numeric: tabular-nums; }
+.track.open > button { color: rgb(var(--accent)); }
+.badge { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 4px; font: 650 11px var(--font); background: rgb(var(--accent)); color: rgb(var(--on-accent)); vertical-align: 2px; }
+.notes { margin: 4px 0 24px calc(3em + 18px); padding: 4px 0 8px 22px; border-left: 2px solid rgb(var(--accent)); color: rgb(var(--muted)); font-size: 15px; max-width: 52em; }
+.notes h3 { color: rgb(var(--text)); font-size: 16px; margin: 20px 0 8px; }
+.notes h4 { color: rgb(var(--text)); font-size: 15px; margin: 16px 0 6px; }
 .notes h3:first-child, .notes h4:first-child { margin-top: 0; }
-.notes h4 { color: rgb(var(--accent)); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin: 16px 0 6px; }
 .notes ul { margin: 0; padding-left: 1.2em; }
 .notes li { margin: 4px 0; }
-.notes li::marker { color: rgb(var(--accent)); }
 .notes b, .notes strong { color: rgb(var(--text)); }
-.notes code { font: 12px var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--surface); }
+.notes code { font: 13px var(--mono); padding: 1px 5px; border-radius: 3px; background: rgba(var(--muted), .15); }
 .notes p { margin: 8px 0; }
-.notes .rel-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.notes .rel-files .pill { font-size: 11px; padding: 7px 12px; }
-.more { margin: 14px auto 0; display: flex; }
-
-/* Support. */
-.support {
-  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
-  margin: 24px 0 56px; padding: 32px 36px; border-radius: 10px;
-  background: rgba(var(--card), .6); box-shadow: inset 0 0 0 1px var(--line);
-}
-.support p { color: rgb(var(--muted)); margin: 8px 0 0; max-width: 36em; }
-.support-keys { display: flex; gap: 10px; flex-wrap: wrap; }
-
-footer {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  padding-top: 22px; padding-bottom: 40px; border-top: 1px solid var(--line);
-  color: rgb(var(--muted)); font-size: 12px;
-}
-
-/* Narrower windows. */
-@media (max-width: 1000px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .hero { gap: 40px; }
-}
-@media (max-width: 860px) {
-  .pills .pill:not(:first-child):not(:last-child) { display: none; }
-  .hero { grid-template-columns: 1fr; padding-top: 36px; }
-  .case { max-width: 380px; width: 100%; margin: 0 auto; }
-  .hero-side { order: -1; }
-  .steps ol { grid-template-columns: 1fr; }
-  .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; }
-  .feature.flip > img { order: 0; }
-  .notes { margin-left: 0; padding: 18px; }
-}
-@media (max-width: 560px) {
-  main, .bar, footer { padding-left: 16px; padding-right: 16px; }
-  .bar { gap: 10px; }
-  .bar .pill { min-height: 40px; padding-left: 16px; padding-right: 16px; }
-  .pills { display: none; }
-  .theme-pill { margin-left: auto; }
-  .grid { grid-template-columns: 1fr; }
-  .deck { grid-template-columns: 1fr 1fr; padding: 12px 14px; }
-  .deck-status { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; padding: 0; }
-  .seg { height: 30px; }
-  .get { gap: 14px; }
-  .play-key { width: 62px; height: 62px; }
-  .dl-button { font-size: 18px; }
-  .track > button { grid-template-columns: 2em 4.6em 1fr; gap: 10px; padding: 10px 6px; font-size: 14px; }
-  .track .date { display: none; }
-  .section-head .tabs { margin-left: 0; }
-  .support { padding: 24px; }
-}
-
-/* The language pill, and the page kept unseen while app.js puts the Russian in (index.html's head). */
-.lang-pill { min-width: 46px; padding-left: 12px; padding-right: 12px; }
-html.i18n-wait body { visibility: hidden; }
-
-/* A release's Changelog, folded under a key below its "What's new". */
+.notes .rel-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.more { margin: 20px 0 0; }
 .changelog { margin-top: 14px; }
 .changelog > summary { list-style: none; display: inline-flex; }
 .changelog > summary::-webkit-details-marker { display: none; }
-.changelog > summary::after { content: "▾"; font-size: 10px; }
+.changelog > summary::after { content: "▾"; font-size: 10px; margin-left: 6px; }
 .changelog[open] > summary::after { content: "▴"; }
 .changelog[open] > summary { margin-bottom: 6px; }
 
-/* Under the download: why it can be trusted, and where the first launch is explained. */
-.trust { margin: 14px 0 0; font-size: 13px; color: rgb(var(--muted)); }
-.trust a { color: rgb(var(--text)); text-decoration: underline; text-decoration-color: rgba(var(--muted), .5); text-underline-offset: 3px; }
+.support { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 72px 0 88px; }
+.support h2 { margin-bottom: 12px; }
+.support p { color: rgb(var(--muted)); margin: 0; max-width: 32em; }
+.support-keys { display: flex; gap: 10px; flex-wrap: wrap; }
+.support-keys .pill:not(.accent) { box-shadow: inset 0 0 0 1px rgba(var(--muted), .5); border-radius: 6px; }
+.pill.big { border-radius: 6px; }
+
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 40px; border-top: 1px solid var(--line); color: rgb(var(--muted)); font-size: 13px; }
+html.i18n-wait body { visibility: hidden; }
+
+@media (max-width: 1000px) { .hero { gap: 48px; } .feature { gap: 36px; } }
+@media (max-width: 860px) {
+  section { padding: 52px 0; }
+  .pills { gap: 18px; }
+  .pills .pill:not(:first-child):not(:last-child) { display: none; }
+  .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; }
+  .case { max-width: 340px; width: 100%; margin: 0 auto; }
+  .hero-side { order: -1; }
+  .steps ol { grid-template-columns: 1fr; gap: 20px; }
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; margin-bottom: 48px; }
+  .feature.flip > img { order: 0; }
+  .grid { grid-template-columns: 1fr; }
+  .notes { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  main, .bar, footer { padding-left: 18px; padding-right: 18px; }
+  .bar { gap: 10px; }
+  .pills { display: none; }
+  .theme-pill { margin-left: auto; }
+  .deck { grid-template-columns: 1fr 1fr; padding: 12px 14px; }
+  .deck-status { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; padding: 0; }
+  .seg { height: 30px; }
+  .get { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .track > button { grid-template-columns: 2em 4.6em 1fr; gap: 10px; }
+  .track .date { display: none; }
+  .section-head .tabs { margin-left: 0; }
+}
